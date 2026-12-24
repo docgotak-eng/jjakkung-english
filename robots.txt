@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://docgotak-eng.github.io/jjakkung-english/sitemap.xml

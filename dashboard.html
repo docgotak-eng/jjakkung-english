@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 학습 현황 — 딱 30초 짝꿍영어 학습 블로그</title>
+<meta name="description" content="학습 완료·복습 북마크·기본동사별 진도를 한눈에 보고, 학습 기록을 JSON으로 백업·복원합니다.">
+<link rel="canonical" href="https://docgotak-eng.github.io/jjakkung-english/dashboard.html">
+<meta name="theme-color" content="#141E30">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="딱 30초 짝꿍영어 · 학습 블로그">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 학습 현황 — 딱 30초 짝꿍영어 학습 블로그">
+<meta property="og:description" content="학습 완료·복습 북마크·기본동사별 진도를 한눈에 보고, 학습 기록을 JSON으로 백업·복원합니다.">
+<meta property="og:url" content="https://docgotak-eng.github.io/jjakkung-english/dashboard.html">
+<meta property="og:image" content="https://docgotak-eng.github.io/jjakkung-english/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 학습 현황 — 딱 30초 짝꿍영어 학습 블로그">
+<meta name="twitter:description" content="학습 완료·복습 북마크·기본동사별 진도를 한눈에 보고, 학습 기록을 JSON으로 백업·복원합니다.">
+<meta name="twitter:image" content="https://docgotak-eng.github.io/jjakkung-english/assets/og-cover.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body class="page-dashboard">
+<a class="skip-link" href="#app">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html" aria-label="짝꿍영어 학습 홈">
+      <span class="brand-mark" aria-hidden="true">짝</span>
+      <span class="brand-text"><strong>짝꿍영어</strong><small>딱 30초 학습 블로그</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./index.html" >학습 홈</a>
+      <a href="./dashboard.html" class="active" aria-current="page">내 학습 현황</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app">
+<nav class="breadcrumb" aria-label="위치">
+  <a href="%%PREFIX%%index.html">← 학습 홈</a>
+  <span aria-hidden="true">›</span>
+  <span class="crumb-current">내 학습 현황</span>
+</nav>
+
+<section class="dash-head">
+  <h1>📊 내 학습 현황</h1>
+  <p>이 기기의 브라우저(LocalStorage)에 저장된 학습 기록입니다. 서버로 아무것도 보내지 않습니다.</p>
+</section>
+
+<section class="dash-section" aria-label="전체 달성률">
+  <div class="dash-summary" id="dashSummary"></div>
+</section>
+
+<section class="dash-section">
+  <h2>기본동사별 진도</h2>
+  <div class="verb-progress" id="verbProgress"></div>
+</section>
+
+<section class="dash-section">
+  <h2>내 학습 목록</h2>
+  <div class="dash-filters" id="dashFilters" role="tablist" aria-label="학습 상태 필터">
+    <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">전체</button>
+    <button type="button" class="chip" data-filter="todo" role="tab" aria-selected="false">미학습</button>
+    <button type="button" class="chip" data-filter="bookmark" role="tab" aria-selected="false">복습 북마크</button>
+    <button type="button" class="chip" data-filter="done" role="tab" aria-selected="false">완료</button>
+  </div>
+  <div class="dash-list" id="dashList"></div>
+  <p class="empty" id="dashEmpty" hidden>해당하는 표현이 없어요.</p>
+</section>
+
+<section class="dash-section backup">
+  <h2>백업 · 복원</h2>
+  <p class="backup-desc">학습 기록을 JSON 파일로 내보내 다른 기기로 옮기거나 되돌릴 수 있습니다.</p>
+  <div class="backup-actions">
+    <button type="button" class="btn" id="exportBtn">⬇ JSON 내보내기</button>
+    <label class="btn ghost" for="importFile">⬆ JSON 가져오기</label>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button type="button" class="btn ghost danger" id="resetBtn">기록 초기화</button>
+  </div>
+  <p class="backup-msg" id="backupMsg" role="status" aria-live="polite"></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="foot-brand"><strong>딱 30초 짝꿍영어</strong> — 원어민이 매일 쓰는 표현을 30초에 한 조각씩.</p>
+    <p class="foot-links">
+      <a href="https://www.youtube.com/@jjakkungenglish" target="_blank" rel="noopener">유튜브 채널</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@jjakkungenglish/live" target="_blank" rel="noopener">24시간 영어 라디오</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://youtu.be/5DNXhYhK5hI" target="_blank" rel="noopener">기본동사 24선 몰아듣기</a>
+    </p>
+    <p class="foot-note">학습 기록은 이 기기의 브라우저(LocalStorage)에만 저장됩니다. 계정·서버 없이 동작하는 정적 학습 사이트입니다.</p>
+  </div>
+</footer>
+<script src="./assets/data.js"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>
