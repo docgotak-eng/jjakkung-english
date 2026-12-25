@@ -192,8 +192,8 @@
       var filtered = !!(state.q || state.format || state.basic_verb || state.situation);
       if (resultCount) {
         resultCount.textContent = filtered
-          ? '심화 ' + coreShown + '편 · 영상 ' + matched.length + '편'
-          : '전체 심화 ' + EXPS.length + '편 + 영상 ' + VIDEOS.length + '편';
+          ? '학습 ' + coreShown + '편 · 영상 ' + matched.length + '편'
+          : '전체 학습 ' + EXPS.length + '편 + 영상 ' + VIDEOS.length + '편';
       }
     }
 
