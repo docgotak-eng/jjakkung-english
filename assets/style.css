@@ -56,9 +56,9 @@ button { font-family: inherit; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; }
 .brand-mark {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 32px; height: 32px; border-radius: 10px;
-  background: var(--yellow); color: var(--navy); font-weight: 900; font-size: 17px;
+  display: block; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  object-fit: contain;
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text strong { font-size: 15.5px; letter-spacing: -.01em; }
